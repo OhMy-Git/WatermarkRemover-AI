@@ -94,8 +94,13 @@ def get_mask_advanced(image: np.ndarray, model, processor, device: str, args) ->
             tiles_coords.append((y1, x1, y2, x2))
 
     search_text = args.watermark_text if args.watermark_text else "watermark"
-    # angles = [0, 45, 90, -45, -90]
-    angles = [0, 45, 90] # 只用三個角度偵測以加快速度
+    # 根據 rotate_angle_step 參數生成角度列表
+    rotate_angle_step = getattr(args, "rotate_angle_step", 0)
+    if rotate_angle_step == 0:
+        angles = [0]  # 不旋轉
+    else:
+        # 生成從 0 到 360 度的步進角度列表
+        angles = list(range(0, 360, rotate_angle_step))
 
     logger.info(f"--- 啟動 Tiling 切片偵測 ({tiles_per_axis**2} 區塊) ---")
 
@@ -395,6 +400,7 @@ def main():
     parser.add_argument("--watermark-text", default="watermark")
     parser.add_argument("--tiles-per-axis", type=int, default=5) # Florence Tiling 切片數量
     parser.add_argument("--overlap-ratio", type=float, default=0.15) # Florence 切片重疊比例
+    parser.add_argument("--rotate-angle-step", type=int, default=0) # 旋轉角度步進值
 
     # YOLO 專用
     parser.add_argument("--yolo-model", default="models/yolo.pt")

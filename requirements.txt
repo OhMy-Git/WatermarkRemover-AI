@@ -4,7 +4,7 @@ torch==2.1.2+cu118
 torchvision==0.16.2+cu118
 torchaudio==2.1.2+cu118
 ultralytics>=8.0.0
-gradio>=4.0.0
+gradio>=6.5.1
 opencv-python==4.10.0.84
 numpy==1.26.4
 loguru>=0.7.0

@@ -4,7 +4,7 @@ import subprocess
 import os
 import sys
 
-def process_media(model, input_file, conf_threshold, iou_threshold, single_detection, yolo_imgsz, model_size, watermark_text, use_first_frame_mask, video_batch_size, resize_limit, expand, max_bbox_percent, half_precision, lama_scale, tiles_per_axis, overlap_ratio):
+def process_media(model, input_file, conf_threshold, iou_threshold, single_detection, yolo_imgsz, model_size, watermark_text, use_first_frame_mask, video_batch_size, resize_limit, expand, max_bbox_percent, half_precision, lama_scale, tiles_per_axis, overlap_ratio, rotate_angle_step):
     if input_file is None:
         yield None, "Please upload a file. 請上傳要去除浮水印的圖像或影片。"
         return
@@ -25,6 +25,7 @@ def process_media(model, input_file, conf_threshold, iou_threshold, single_detec
         "--expand", str(expand),
         "--max-bbox-percent", str(max_bbox_percent),
         "--lama-scale", str(lama_scale),
+        "--rotate-angle-step", str(rotate_angle_step),
     ]
 
     if half_precision:
@@ -45,7 +46,8 @@ def process_media(model, input_file, conf_threshold, iou_threshold, single_detec
                 "--model-size", model_size,
                 "--watermark-text", watermark_text,
                 "--tiles-per-axis", str(tiles_per_axis),
-                "--overlap-ratio", str(overlap_ratio) # <-- 將數值傳給 main.py
+                "--overlap-ratio", str(overlap_ratio), # <-- 將數值傳給 main.py
+                "--rotate-angle-step", str(rotate_angle_step)
             ])
 
     if input_path.suffix.lower() in {'.mp4', '.avi', '.mov', '.mkv'}:
@@ -264,6 +266,14 @@ with gr.Blocks() as demo:
             )
         
         with gr.Column(visible=False) as florence_options:
+            rotate_angle_step = gr.Slider(
+                minimum=0,
+                maximum=90,
+                value=0,
+                step=5,
+                label="Rotate Angle Step",
+                info="旋轉角度步進值，0 表示不旋轉。例如：60 表示以 60 度為步進角度旋轉進行偵測[0,60,120,180,240,360]共偵測6次。"
+            )
             tiles_per_axis = gr.Slider(
                 minimum=1,
                 maximum=10,
@@ -279,7 +289,7 @@ with gr.Blocks() as demo:
                 step=0.05,
                 label="Florence-2 Tile Overlap Ratio",
                 info="切片間的重疊比例。0.15 表示重疊 15%。若浮水印常被切斷偵測不到，可調高此值。"
-        )
+            )
             model_size = gr.Radio(
                 ["base", "large"],
                 value="base",
@@ -318,9 +328,9 @@ with gr.Blocks() as demo:
     process_image_button.click(
         fn=process_media,
         inputs=[
-            model_selector, image_input, conf_threshold, iou_threshold, single_detection, yolo_imgsz, 
+            model_selector, image_input, conf_threshold, iou_threshold, single_detection, yolo_imgsz,
             model_size, watermark_text, use_first_frame_mask, video_batch_size,
-            resize_limit, expand, max_bbox_percent, half_precision, lama_scale, tiles_per_axis, overlap_ratio
+            resize_limit, expand, max_bbox_percent, half_precision, lama_scale, tiles_per_axis, overlap_ratio, rotate_angle_step
         ],
         outputs=[image_output, image_status]
     )
@@ -328,9 +338,9 @@ with gr.Blocks() as demo:
     process_video_button.click(
         fn=process_media,
         inputs=[
-            model_selector, video_input, conf_threshold, iou_threshold, single_detection, yolo_imgsz, 
+            model_selector, video_input, conf_threshold, iou_threshold, single_detection, yolo_imgsz,
             model_size, watermark_text, use_first_frame_mask, video_batch_size,
-            resize_limit, expand, max_bbox_percent, half_precision, lama_scale, tiles_per_axis, overlap_ratio
+            resize_limit, expand, max_bbox_percent, half_precision, lama_scale, tiles_per_axis, overlap_ratio, rotate_angle_step
         ],
         outputs=[video_output, video_status]
     )
