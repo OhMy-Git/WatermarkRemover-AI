@@ -58,6 +58,14 @@ All detection and removal parameters can be manually adjusted for fine-grained c
 
 ---
 
+📸**Examples:**
+
+![Image Example](example_img.jpg)
+
+![Video Example](example_vid.jpg)
+
+---
+
 ## 🚀 Installation & Setup
 
 ### 1. Requirements
@@ -167,14 +175,6 @@ python yolo_debugger.py <input_file> <output_directory> --model <yolo_model_path
 | `--watermark-text` | `"white English text watermark"` | Prompt used to guide watermark detection.                      |
 | `--tiles-per-axis` | `5`                              | Number of tiles per axis (total tiles = square of this value). |
 | `--overlap-ratio`  | `0.15`                           | Overlap ratio between tiles.                                   |
-
----
-
-📸**Examples:**
-
-![Image Example](example_img.jpg)
-
-![Video Example](example_vid.jpg)
 
 ---
 
