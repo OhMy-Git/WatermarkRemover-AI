@@ -44,6 +44,14 @@
 
 ---
 
+**範例:**
+
+![Image Example](example_img.jpg)
+
+![Video Example](example_vid.jpg)
+
+---
+
 ## 🚀 安裝與設定
 
 ### 1. 環境要求
@@ -148,14 +156,6 @@ python yolo_debugger.py <輸入檔案> <輸出目錄> --model <YOLO模型路徑>
 | `--watermark-text` | `"white English text watermark"` | 用於提示 Florence-2 識別浮水印的文字。          |
 | `--tiles-per-axis` | `5`                              | 分區偵測的每邊切格數量。總分區數為數值的平方。  |
 | `--overlap-ratio`  | `0.15`                           | 分區偵測各分區格之間的重疊比例。                |
-
----
-
-**範例:**
-
-![Image Example](example_img.jpg)
-
-![Video Example](example_vid.jpg)
 
 ---
 
